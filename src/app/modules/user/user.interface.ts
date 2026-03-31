@@ -1,4 +1,4 @@
-import { UserRole } from "@prisma/client";
+import { UserRole } from "../../../lib/prismaTypes.js";
 
 export interface ISignupPayload {
   name: string;
