@@ -1,4 +1,3 @@
-import { ActivityAction } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 import ApiError from "../../../errors/apiError.js";
 import { paginationHelpers } from "../../../utils/paginationHelpers.js";
@@ -30,7 +29,7 @@ const createCategory = async (
   });
 
   await createActivityLog({
-    action: ActivityAction.CATEGORY_CREATED,
+    action: "CATEGORY_CREATED",
     message: `Category \"${category.name}\" created`,
     entityType: "Category",
     entityId: category.id,

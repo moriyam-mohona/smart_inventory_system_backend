@@ -1,5 +1,5 @@
-import { PrismaClient } from '../../node_modules/.prisma/client/index.js';
+import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaClient();
+const prisma: any = new PrismaClient();
 
 export default prisma;

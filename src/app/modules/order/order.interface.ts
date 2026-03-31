@@ -1,4 +1,9 @@
-import { OrderStatus } from "../../../lib/prismaTypes.js";
+export type OrderStatus =
+  | "PENDING"
+  | "CONFIRMED"
+  | "SHIPPED"
+  | "DELIVERED"
+  | "CANCELLED";
 
 export type IOrderItemPayload = {
   productId: string;

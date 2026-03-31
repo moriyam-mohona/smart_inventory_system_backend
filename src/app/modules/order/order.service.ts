@@ -1,4 +1,3 @@
-import { ActivityAction, OrderStatus, ProductStatus } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 import ApiError from "../../../errors/apiError.js";
 import { paginationHelpers } from "../../../utils/paginationHelpers.js";
@@ -47,7 +46,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
   const orderItems = payload.items.map((item) => {
     const product = productMap.get(item.productId)!;
 
-    if (!product.isActive || product.status === ProductStatus.OUT_OF_STOCK) {
+    if (!product.isActive || product.status === "OUT_OF_STOCK") {
       throw new ApiError(400, "This product is currently unavailable.");
     }
 
@@ -76,7 +75,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
       data: {
         orderNumber: generateOrderNumber(),
         customerName: payload.customerName,
-        status: OrderStatus.PENDING,
+        status: "PENDING",
         totalPrice,
         createdById: userId,
         items: {
@@ -121,7 +120,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
   );
 
   await createActivityLog({
-    action: ActivityAction.ORDER_CREATED,
+    action: "ORDER_CREATED",
     message: `Order ${order.orderNumber} created`,
     entityType: "Order",
     entityId: order.id,
@@ -209,7 +208,7 @@ const updateOrderStatus = async (
   payload: IUpdateOrderStatusPayload,
   userId: string,
 ) => {
-  if (payload.status === OrderStatus.CANCELLED) {
+  if (payload.status === "CANCELLED") {
     return cancelOrder(orderId, userId);
   }
 
@@ -223,10 +222,7 @@ const updateOrderStatus = async (
     where: { id: orderId },
     data: {
       status: payload.status,
-      deliveredAt:
-        payload.status === OrderStatus.DELIVERED
-          ? new Date()
-          : existing.deliveredAt,
+      deliveredAt: payload.status === "DELIVERED" ? new Date() : existing.deliveredAt,
     },
     include: {
       items: {
@@ -244,7 +240,7 @@ const updateOrderStatus = async (
   });
 
   await createActivityLog({
-    action: ActivityAction.ORDER_STATUS_UPDATED,
+    action: "ORDER_STATUS_UPDATED",
     message: `Order ${updated.orderNumber} marked as ${updated.status}`,
     entityType: "Order",
     entityId: updated.id,
@@ -266,7 +262,7 @@ const cancelOrder = async (orderId: string, userId: string) => {
     throw new ApiError(404, "Order not found");
   }
 
-  if (existing.status === OrderStatus.CANCELLED) {
+  if (existing.status === "CANCELLED") {
     throw new ApiError(400, "Order is already cancelled");
   }
 
@@ -276,7 +272,7 @@ const cancelOrder = async (orderId: string, userId: string) => {
     await tx.order.update({
       where: { id: orderId },
       data: {
-        status: OrderStatus.CANCELLED,
+        status: "CANCELLED",
         cancelledAt: new Date(),
       },
     });
@@ -334,7 +330,7 @@ const cancelOrder = async (orderId: string, userId: string) => {
   });
 
   await createActivityLog({
-    action: ActivityAction.ORDER_CANCELLED,
+    action: "ORDER_CANCELLED",
     message: `Order ${cancelled?.orderNumber || orderId} cancelled`,
     entityType: "Order",
     entityId: orderId,

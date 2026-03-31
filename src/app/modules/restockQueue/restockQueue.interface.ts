@@ -1,4 +1,4 @@
-import { RestockPriority } from "../../../lib/prismaTypes.js";
+export type RestockPriority = "HIGH" | "MEDIUM" | "LOW";
 
 export type IRestockQueueFilters = {
   status?: "OPEN" | "CLOSED";

@@ -1,8 +1,7 @@
-import { ActivityAction } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 
 type IActivityLogPayload = {
-  action: ActivityAction;
+  action: string;
   message: string;
   entityType: string;
   entityId?: string;

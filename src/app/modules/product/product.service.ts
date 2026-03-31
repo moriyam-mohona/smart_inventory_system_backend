@@ -1,4 +1,3 @@
-import { ActivityAction, ProductStatus } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 import ApiError from "../../../errors/apiError.js";
 import { paginationHelpers } from "../../../utils/paginationHelpers.js";
@@ -26,9 +25,7 @@ const createProduct = async (
 
   const stockQuantity = payload.stockQuantity;
   const status =
-    stockQuantity <= 0
-      ? ProductStatus.OUT_OF_STOCK
-      : payload.status || ProductStatus.ACTIVE;
+    stockQuantity <= 0 ? "OUT_OF_STOCK" : payload.status || "ACTIVE";
 
   const product = await prisma.product.create({
     data: {
@@ -55,7 +52,7 @@ const createProduct = async (
   );
 
   await createActivityLog({
-    action: ActivityAction.PRODUCT_CREATED,
+    action: "PRODUCT_CREATED",
     message: `Product \"${product.name}\" created`,
     entityType: "Product",
     entityId: product.id,
@@ -143,12 +140,9 @@ const updateProduct = async (
 
   let status = payload.status ?? existing.status;
   if (nextStock <= 0) {
-    status = ProductStatus.OUT_OF_STOCK;
-  } else if (
-    status === ProductStatus.OUT_OF_STOCK &&
-    payload.status === undefined
-  ) {
-    status = ProductStatus.ACTIVE;
+    status = "OUT_OF_STOCK";
+  } else if (status === "OUT_OF_STOCK" && payload.status === undefined) {
+    status = "ACTIVE";
   }
 
   const updated = await prisma.product.update({
@@ -168,7 +162,7 @@ const updateProduct = async (
   await syncRestockQueue(id, nextStock, nextThreshold, userId);
 
   await createActivityLog({
-    action: ActivityAction.PRODUCT_UPDATED,
+    action: "PRODUCT_UPDATED",
     message: `Product \"${updated.name}\" updated`,
     entityType: "Product",
     entityId: updated.id,
@@ -177,7 +171,7 @@ const updateProduct = async (
 
   if (existing.status !== updated.status) {
     await createActivityLog({
-      action: ActivityAction.PRODUCT_STATUS_CHANGED,
+      action: "PRODUCT_STATUS_CHANGED",
       message: `Product \"${updated.name}\" status changed to ${updated.status}`,
       entityType: "Product",
       entityId: updated.id,
@@ -201,10 +195,7 @@ const restockProduct = async (
     throw new ApiError(404, "Product not found");
   }
 
-  const status =
-    payload.stockQuantity <= 0
-      ? ProductStatus.OUT_OF_STOCK
-      : ProductStatus.ACTIVE;
+  const status = payload.stockQuantity <= 0 ? "OUT_OF_STOCK" : "ACTIVE";
 
   const updated = await prisma.product.update({
     where: { id },
@@ -226,7 +217,7 @@ const restockProduct = async (
   );
 
   await createActivityLog({
-    action: ActivityAction.STOCK_UPDATED,
+    action: "STOCK_UPDATED",
     message: `Stock updated for \"${updated.name}\"`,
     entityType: "Product",
     entityId: updated.id,

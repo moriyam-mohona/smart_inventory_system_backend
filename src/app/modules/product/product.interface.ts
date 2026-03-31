@@ -1,4 +1,4 @@
-import { ProductStatus } from "../../../lib/prismaTypes.js";
+export type ProductStatus = "ACTIVE" | "OUT_OF_STOCK";
 
 export type ICreateProductPayload = {
   name: string;

@@ -1,4 +1,3 @@
-import { ActivityAction, RestockQueueStatus } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 import { paginationHelpers } from "../../../utils/paginationHelpers.js";
 import ApiError from "../../../errors/apiError.js";
@@ -57,20 +56,20 @@ const resolveRestockQueueItem = async (id: string, userId: string) => {
     throw new ApiError(404, "Restock queue item not found");
   }
 
-  if (existing.status === RestockQueueStatus.CLOSED) {
+  if (existing.status === "CLOSED") {
     return existing;
   }
 
   const updated = await prisma.restockQueue.update({
     where: { id },
     data: {
-      status: RestockQueueStatus.CLOSED,
+      status: "CLOSED",
       resolvedAt: new Date(),
     },
   });
 
   await createActivityLog({
-    action: ActivityAction.RESTOCK_QUEUE_REMOVED,
+    action: "RESTOCK_QUEUE_REMOVED",
     message: "Restock queue item manually removed",
     entityType: "RestockQueue",
     entityId: updated.id,

@@ -1,8 +1,4 @@
-import {
-  ActivityAction,
-  RestockPriority,
-  RestockQueueStatus,
-} from "../../../lib/prismaTypes.js";
+import { RestockPriority } from "./restockQueue.interface.js";
 import prisma from "../../../lib/prisma.js";
 import { createActivityLog } from "../activityLog/activityLog.utils.js";
 
@@ -11,20 +7,20 @@ const getPriority = (
   threshold: number,
 ): RestockPriority => {
   if (stockQuantity <= 0) {
-    return RestockPriority.HIGH;
+    return "HIGH";
   }
 
   const ratio = stockQuantity / Math.max(threshold, 1);
 
   if (ratio <= 0.3) {
-    return RestockPriority.HIGH;
+    return "HIGH";
   }
 
   if (ratio <= 0.7) {
-    return RestockPriority.MEDIUM;
+    return "MEDIUM";
   }
 
-  return RestockPriority.LOW;
+  return "LOW";
 };
 
 export const syncRestockQueue = async (
@@ -37,7 +33,7 @@ export const syncRestockQueue = async (
   const openItem = await prisma.restockQueue.findFirst({
     where: {
       productId,
-      status: RestockQueueStatus.OPEN,
+      status: "OPEN",
     },
   });
 
@@ -62,13 +58,13 @@ export const syncRestockQueue = async (
         currentStock: stockQuantity,
         minStockThreshold,
         priority,
-        status: RestockQueueStatus.OPEN,
+        status: "OPEN",
         note,
       },
     });
 
     await createActivityLog({
-      action: ActivityAction.RESTOCK_QUEUE_ADDED,
+      action: "RESTOCK_QUEUE_ADDED",
       message: "Product added to restock queue",
       entityType: "RestockQueue",
       entityId: created.id,
@@ -86,7 +82,7 @@ export const syncRestockQueue = async (
   const closed = await prisma.restockQueue.update({
     where: { id: openItem.id },
     data: {
-      status: RestockQueueStatus.CLOSED,
+      status: "CLOSED",
       resolvedAt: new Date(),
       currentStock: stockQuantity,
       note: note || openItem.note,
@@ -94,7 +90,7 @@ export const syncRestockQueue = async (
   });
 
   await createActivityLog({
-    action: ActivityAction.RESTOCK_QUEUE_REMOVED,
+    action: "RESTOCK_QUEUE_REMOVED",
     message: "Product removed from restock queue after restock",
     entityType: "RestockQueue",
     entityId: closed.id,
