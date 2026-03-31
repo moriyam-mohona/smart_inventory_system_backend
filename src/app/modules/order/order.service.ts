@@ -9,6 +9,22 @@ import {
   IUpdateOrderStatusPayload,
 } from "./order.interface.js";
 
+type IProductSnapshot = {
+  id: string;
+  name: string;
+  price: number;
+  stockQuantity: number;
+  status: string;
+  isActive: boolean;
+  minStockThreshold: number;
+};
+
+type IStockSnapshot = {
+  id: string;
+  stockQuantity: number;
+  minStockThreshold: number;
+};
+
 const generateOrderNumber = () => {
   const now = new Date();
   const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
@@ -31,7 +47,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
 
   const productIds = payload.items.map((item) => item.productId);
 
-  const products = await prisma.product.findMany({
+  const products: IProductSnapshot[] = await prisma.product.findMany({
     where: {
       id: { in: productIds },
     },
@@ -41,7 +57,9 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
     throw new ApiError(404, "One or more products were not found");
   }
 
-  const productMap = new Map(products.map((product) => [product.id, product]));
+  const productMap = new Map<string, IProductSnapshot>(
+    products.map((product: IProductSnapshot) => [product.id, product]),
+  );
 
   const orderItems = payload.items.map((item) => {
     const product = productMap.get(item.productId)!;
@@ -70,7 +88,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
 
   const totalPrice = orderItems.reduce((sum, item) => sum + item.lineTotal, 0);
 
-  const order = await prisma.$transaction(async (tx) => {
+  const order = await prisma.$transaction(async (tx: any) => {
     const createdOrder = await tx.order.create({
       data: {
         orderNumber: generateOrderNumber(),
@@ -94,8 +112,7 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
         where: { id: item.productId },
         data: {
           stockQuantity: nextStock,
-          status:
-            nextStock <= 0 ? ProductStatus.OUT_OF_STOCK : ProductStatus.ACTIVE,
+          status: nextStock <= 0 ? "OUT_OF_STOCK" : "ACTIVE",
         },
       });
     }
@@ -103,13 +120,13 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
     return createdOrder;
   });
 
-  const updatedProducts = await prisma.product.findMany({
+  const updatedProducts: IStockSnapshot[] = await prisma.product.findMany({
     where: { id: { in: productIds } },
     select: { id: true, stockQuantity: true, minStockThreshold: true },
   });
 
   await Promise.all(
-    updatedProducts.map((item) =>
+    updatedProducts.map((item: IStockSnapshot) =>
       syncRestockQueue(
         item.id,
         item.stockQuantity,
@@ -118,7 +135,6 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
       ),
     ),
   );
-
   await createActivityLog({
     action: "ORDER_CREATED",
     message: `Order ${order.orderNumber} created`,
@@ -222,7 +238,8 @@ const updateOrderStatus = async (
     where: { id: orderId },
     data: {
       status: payload.status,
-      deliveredAt: payload.status === "DELIVERED" ? new Date() : existing.deliveredAt,
+      deliveredAt:
+        payload.status === "DELIVERED" ? new Date() : existing.deliveredAt,
     },
     include: {
       items: {
@@ -266,9 +283,11 @@ const cancelOrder = async (orderId: string, userId: string) => {
     throw new ApiError(400, "Order is already cancelled");
   }
 
-  const productIds = existing.items.map((item) => item.productId);
+  const productIds = existing.items.map(
+    (item: { productId: string }) => item.productId,
+  );
 
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: any) => {
     await tx.order.update({
       where: { id: orderId },
       data: {
@@ -290,20 +309,19 @@ const cancelOrder = async (orderId: string, userId: string) => {
         where: { id: product.id },
         data: {
           stockQuantity: nextStock,
-          status:
-            nextStock <= 0 ? ProductStatus.OUT_OF_STOCK : ProductStatus.ACTIVE,
+          status: nextStock <= 0 ? "OUT_OF_STOCK" : "ACTIVE",
         },
       });
     }
   });
 
-  const updatedProducts = await prisma.product.findMany({
+  const updatedProducts: IStockSnapshot[] = await prisma.product.findMany({
     where: { id: { in: productIds } },
     select: { id: true, stockQuantity: true, minStockThreshold: true },
   });
 
   await Promise.all(
-    updatedProducts.map((item) =>
+    updatedProducts.map((item: IStockSnapshot) =>
       syncRestockQueue(
         item.id,
         item.stockQuantity,

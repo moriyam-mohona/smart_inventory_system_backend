@@ -1,4 +1,3 @@
-import { OrderStatus, ProductStatus } from "../../../lib/prismaTypes.js";
 import prisma from "../../../lib/prisma.js";
 
 const getDashboardSummary = async () => {
@@ -12,9 +11,9 @@ const getDashboardSummary = async () => {
     totalOrdersToday,
     pendingOrders,
     completedOrders,
-    lowStockItemsCount,
     deliveredRevenue,
     productSummary,
+    allProductsForLowStock,
   ] = await Promise.all([
     prisma.order.count({
       where: {
@@ -27,32 +26,25 @@ const getDashboardSummary = async () => {
     prisma.order.count({
       where: {
         status: {
-          in: [OrderStatus.PENDING, OrderStatus.CONFIRMED, OrderStatus.SHIPPED],
+          in: ["PENDING", "CONFIRMED", "SHIPPED"],
         },
       },
     }),
     prisma.order.count({
       where: {
-        status: OrderStatus.DELIVERED,
+        status: "DELIVERED",
       },
     }),
-    prisma.product.count({
-      where: {
-        OR: [
-          {
-            status: ProductStatus.OUT_OF_STOCK,
-          },
-          {
-            stockQuantity: {
-              lt: 5,
-            },
-          },
-        ],
+    prisma.product.findMany({
+      select: {
+        stockQuantity: true,
+        minStockThreshold: true,
+        status: true,
       },
     }),
     prisma.order.aggregate({
       where: {
-        status: OrderStatus.DELIVERED,
+        status: "DELIVERED",
         createdAt: {
           gte: startOfToday,
           lte: endOfToday,
@@ -76,7 +68,17 @@ const getDashboardSummary = async () => {
     }),
   ]);
 
-  const formattedProductSummary = productSummary.map((product) => ({
+  const lowStockItemsCount = allProductsForLowStock.filter(
+    (product: {
+      status: string;
+      stockQuantity: number;
+      minStockThreshold: number;
+    }) =>
+      product.status === "OUT_OF_STOCK" ||
+      product.stockQuantity < product.minStockThreshold,
+  ).length;
+
+  const formattedProductSummary = productSummary.map((product: any) => ({
     id: product.id,
     name: product.name,
     category: product.category?.name,
