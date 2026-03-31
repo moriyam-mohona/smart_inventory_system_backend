@@ -1,0 +1,3 @@
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-03-31 21:25:09"}
+{"level":"info","message":"⏱️  OTP TTL Index ensured","service":"default-service-name","timestamp":"2026-03-31 21:25:10"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-03-31 21:25:10"}
