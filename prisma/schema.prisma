@@ -13,9 +13,174 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum UserRole {
+  ADMIN
+  MANAGER
+}
+
+enum ProductStatus {
+  ACTIVE
+  OUT_OF_STOCK
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum RestockPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum RestockQueueStatus {
+  OPEN
+  CLOSED
+}
+
+enum ActivityAction {
+  USER_SIGNUP
+  USER_LOGIN
+  CATEGORY_CREATED
+  PRODUCT_CREATED
+  PRODUCT_UPDATED
+  PRODUCT_STATUS_CHANGED
+  ORDER_CREATED
+  ORDER_STATUS_UPDATED
+  ORDER_CANCELLED
+  STOCK_UPDATED
+  RESTOCK_QUEUE_ADDED
+  RESTOCK_QUEUE_REMOVED
+}
+
 model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(MANAGER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  categories Category[]
+  products   Product[]
+  orders     Order[]
+  logs       ActivityLog[]
+
+  @@index([role])
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   @unique
+  createdById String?  @db.ObjectId
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy User?     @relation(fields: [createdById], references: [id])
+  products  Product[]
+
+  @@index([createdAt])
+}
+
+model Product {
+  id                String        @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  sku               String?       @unique
+  categoryId        String        @db.ObjectId
+  price             Float
+  stockQuantity     Int
+  minStockThreshold Int           @default(5)
+  status            ProductStatus @default(ACTIVE)
+  isActive          Boolean       @default(true)
+  createdById       String?       @db.ObjectId
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  category          Category       @relation(fields: [categoryId], references: [id])
+  createdBy         User?          @relation(fields: [createdById], references: [id])
+  orderItems        OrderItem[]
+  restockQueueItems RestockQueue[]
+
+  @@unique([categoryId, name])
+  @@index([status])
+  @@index([isActive])
+  @@index([stockQuantity])
+  @@index([categoryId])
+}
+
+model Order {
+  id           String      @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber  String      @unique
+  customerName String
+  status       OrderStatus @default(PENDING)
+  totalPrice   Float       @default(0)
+  createdById  String?     @db.ObjectId
+  cancelledAt  DateTime?
+  deliveredAt  DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  createdBy User?       @relation(fields: [createdById], references: [id])
+  items     OrderItem[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerName])
+}
+
+model OrderItem {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  email     String   @unique
+  orderId   String   @db.ObjectId
+  productId String   @db.ObjectId
+  quantity  Int
+  unitPrice Float
+  lineTotal Float
   createdAt DateTime @default(now())
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+  @@index([productId])
+}
+
+model RestockQueue {
+  id                String             @id @default(auto()) @map("_id") @db.ObjectId
+  productId         String             @db.ObjectId
+  currentStock      Int
+  minStockThreshold Int
+  priority          RestockPriority
+  status            RestockQueueStatus @default(OPEN)
+  note              String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  resolvedAt        DateTime?
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([status, priority, currentStock])
+  @@index([createdAt])
+}
+
+model ActivityLog {
+  id         String         @id @default(auto()) @map("_id") @db.ObjectId
+  action     ActivityAction
+  message    String
+  entityType String
+  entityId   String?
+  userId     String?        @db.ObjectId
+  metadata   Json?
+  createdAt  DateTime       @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@index([action])
+  @@index([entityType, entityId])
 }
