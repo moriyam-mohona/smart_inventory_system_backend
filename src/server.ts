@@ -3,8 +3,22 @@ import app from "./app.js";
 import config from "./config/index.js";
 import prisma from "./lib/prisma.js";
 import logger from "./utils/logger/logger.js";
+import { UserService } from "./app/modules/user/user.service.js";
 
 let server: Server;
+
+async function initializeDemoUser() {
+  try {
+    const demoUser = await UserService.createOrGetDemoUser();
+    logger.info(`✅ Demo user initialized: ${demoUser.email}`);
+    const demoAdmin = await UserService.createOrGetDemoAdmin();
+    logger.info(`✅ Demo admin initialized: ${demoAdmin.email}`);
+    return { demoUser, demoAdmin };
+  } catch (error: any) {
+    logger.error("❌ Failed to initialize demo user:", error.message);
+    // Don't throw error, continue server startup
+  }
+}
 
 async function main() {
   try {
@@ -14,18 +28,26 @@ async function main() {
 
     //  Create TTL Index for OTPs (Deletes document when expiresAt datetime is reached)
     await prisma.$runCommandRaw({
-      createIndexes: "Otp", // Name of your MongoDB collection
+      createIndexes: "User", // Name of your MongoDB collection
       indexes: [
         {
-          key: { expiresAt: 1 },
-          name: "expiresAt_ttl_index",
-          expireAfterSeconds: 0, // 0 means it deletes exactly at the 'expiresAt' timestamp
+          key: { otpExpiresAt: 1 },
+          name: "otpExpiresAt_ttl_index",
+          expireAfterSeconds: 0, // 0 means it deletes exactly at the 'otpExpiresAt' timestamp
+        },
+        {
+          key: { passwordResetTokenExpiresAt: 1 },
+          name: "passwordResetTokenExpiresAt_ttl_index",
+          expireAfterSeconds: 0,
         },
       ],
     });
-    logger.info("⏱️  OTP TTL Index ensured");
+    logger.info("⏱️  TTL Indexes ensured");
 
-    // 2. Start HTTP server
+    // 2. Initialize demo user
+    await initializeDemoUser();
+
+    // 3. Start HTTP server
     server = app.listen(config.port, () => {
       logger.info(`🚀 Server is running on port ${config.port}`);
     });

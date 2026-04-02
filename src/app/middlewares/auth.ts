@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import config from "../../config/index.js";
 import ApiError from "../../errors/apiError.js";
+import prisma from "../../lib/prisma.js";
 import { jwtHelpers } from "../../utils/jwtHelpers.js";
 
 const auth = (...roles: string[]) => {
@@ -24,11 +25,28 @@ const auth = (...roles: string[]) => {
         config.jwt.jwt_secret,
       );
 
-      if (roles.length && !roles.includes(verifiedUser.role)) {
+      const currentUser = await prisma.user.findUnique({
+        where: { id: String(verifiedUser.userId) },
+        select: {
+          id: true,
+          role: true,
+          isActive: true,
+          isDeleted: true,
+        },
+      });
+
+      if (!currentUser || !currentUser.isActive || currentUser.isDeleted) {
+        throw new ApiError(401, "Your account is no longer active");
+      }
+
+      if (roles.length && !roles.includes(currentUser.role)) {
         throw new ApiError(401, "Forbidden!");
       }
 
-      req.user = verifiedUser;
+      req.user = {
+        ...verifiedUser,
+        role: currentUser.role,
+      };
 
       next();
     } catch (error) {

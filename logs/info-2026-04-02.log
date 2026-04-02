@@ -1,0 +1,220 @@
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 13:00:26"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 13:00:27"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:00:28"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 13:00:28"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 13:17:21"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 13:17:22"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:17:22"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:17:22"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 13:17:22"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 13:21:47"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 13:21:48"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:21:48"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:21:48"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 13:21:48"}
+{"level":"info","message":"Request processed - VERY FAST: 0.67ms - GET /favicon.ico","method":"GET","responseTime":"0.67ms","service":"default-service-name","statusCode":404,"timeCategory":"VERY FAST","timestamp":"2026-04-02 13:21:59","url":"/favicon.ico"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 13:41:47"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 13:41:48"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:41:48"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:41:48"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 13:41:48"}
+{"level":"info","message":"Request processed - VERY FAST: 8.76ms - POST /api/v1/auth/signup","method":"POST","responseTime":"8.76ms","service":"default-service-name","statusCode":500,"timeCategory":"VERY FAST","timestamp":"2026-04-02 13:43:04","url":"/api/v1/auth/signup"}
+{"level":"info","message":"Request processed - VERY FAST: 2.38ms - POST /api/v1/auth/signup","method":"POST","responseTime":"2.38ms","service":"default-service-name","statusCode":500,"timeCategory":"VERY FAST","timestamp":"2026-04-02 13:43:12","url":"/api/v1/auth/signup"}
+{"level":"info","message":"Request processed - CRITICAL: 6414.56ms - POST /api/v1/auth/signup","method":"POST","responseTime":"6414.56ms","service":"default-service-name","statusCode":201,"timeCategory":"CRITICAL","timestamp":"2026-04-02 13:43:43","url":"/api/v1/auth/signup"}
+{"level":"info","message":"Request processed - NORMAL: 430.85ms - POST /api/v1/auth/verify-otp","method":"POST","responseTime":"430.85ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:44:10","url":"/api/v1/auth/verify-otp"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 13:44:30"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 13:44:31"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:44:31"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 13:44:31"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 13:44:31"}
+{"level":"info","message":"Request processed - NORMAL: 398.25ms - POST /api/v1/auth/login","method":"POST","responseTime":"398.25ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:44:43","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 376.08ms - POST /api/v1/auth/login","method":"POST","responseTime":"376.08ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:44:57","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 380.00ms - POST /api/v1/auth/login","method":"POST","responseTime":"380.00ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:45:05","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 370.99ms - POST /api/v1/auth/login","method":"POST","responseTime":"370.99ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:45:48","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 410.35ms - POST /api/v1/auth/login","method":"POST","responseTime":"410.35ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 13:50:06","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - VERY FAST: 89.27ms - POST /api/v1/auth/login","method":"POST","responseTime":"89.27ms","service":"default-service-name","statusCode":403,"timeCategory":"VERY FAST","timestamp":"2026-04-02 13:51:20","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 406.19ms - POST /api/v1/auth/login","method":"POST","responseTime":"406.19ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:16:10","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 421.90ms - POST /api/v1/auth/login","method":"POST","responseTime":"421.90ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:16:48","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 393.21ms - POST /api/v1/auth/login","method":"POST","responseTime":"393.21ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:21:46","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 386.86ms - POST /api/v1/auth/login","method":"POST","responseTime":"386.86ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:23:37","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 376.67ms - POST /api/v1/auth/login","method":"POST","responseTime":"376.67ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:25:41","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 478.53ms - POST /api/v1/auth/login","method":"POST","responseTime":"478.53ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:25:54","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 386.32ms - POST /api/v1/auth/login","method":"POST","responseTime":"386.32ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:26:33","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 388.21ms - POST /api/v1/auth/login","method":"POST","responseTime":"388.21ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:28:15","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 410.54ms - POST /api/v1/auth/login","method":"POST","responseTime":"410.54ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:28:25","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 409.05ms - POST /api/v1/auth/login","method":"POST","responseTime":"409.05ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:29:24","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 391.53ms - POST /api/v1/auth/login","method":"POST","responseTime":"391.53ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:30:33","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 387.17ms - POST /api/v1/auth/login","method":"POST","responseTime":"387.17ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:30:46","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 386.39ms - POST /api/v1/auth/login","method":"POST","responseTime":"386.39ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:30:56","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 396.78ms - POST /api/v1/auth/login","method":"POST","responseTime":"396.78ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:32:12","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 384.34ms - POST /api/v1/auth/login","method":"POST","responseTime":"384.34ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:32:46","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 387.87ms - POST /api/v1/auth/login","method":"POST","responseTime":"387.87ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:33:39","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 395.33ms - POST /api/v1/auth/login","method":"POST","responseTime":"395.33ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:33:59","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 386.81ms - POST /api/v1/auth/login","method":"POST","responseTime":"386.81ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:34:43","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 440.06ms - POST /api/v1/auth/login","method":"POST","responseTime":"440.06ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:36:27","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 368.85ms - POST /api/v1/auth/login","method":"POST","responseTime":"368.85ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:39:51","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 380.43ms - POST /api/v1/auth/login","method":"POST","responseTime":"380.43ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:40:58","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - NORMAL: 384.01ms - POST /api/v1/auth/login","method":"POST","responseTime":"384.01ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 14:41:50","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - SLOW: 610.27ms - POST /api/v1/auth/login","method":"POST","responseTime":"610.27ms","service":"default-service-name","statusCode":401,"timeCategory":"SLOW","timestamp":"2026-04-02 15:25:02","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - CRITICAL: 5545.11ms - POST /api/v1/auth/signup","method":"POST","responseTime":"5545.11ms","service":"default-service-name","statusCode":201,"timeCategory":"CRITICAL","timestamp":"2026-04-02 15:25:27","url":"/api/v1/auth/signup"}
+{"level":"info","message":"Request processed - VERY FAST: 85.82ms - POST /api/v1/auth/signup","method":"POST","responseTime":"85.82ms","service":"default-service-name","statusCode":409,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:26:28","url":"/api/v1/auth/signup"}
+{"level":"info","message":"Request processed - VERY FAST: 86.18ms - POST /api/v1/auth/forgot-password","method":"POST","responseTime":"86.18ms","service":"default-service-name","statusCode":404,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:30:25","url":"/api/v1/auth/forgot-password"}
+{"level":"info","message":"Request processed - CRITICAL: 5271.79ms - POST /api/v1/auth/forgot-password","method":"POST","responseTime":"5271.79ms","service":"default-service-name","statusCode":200,"timeCategory":"CRITICAL","timestamp":"2026-04-02 15:30:38","url":"/api/v1/auth/forgot-password"}
+{"level":"info","message":"Request processed - NORMAL: 451.53ms - POST /api/v1/auth/verify-forgot-password-otp","method":"POST","responseTime":"451.53ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 15:30:52","url":"/api/v1/auth/verify-forgot-password-otp"}
+{"level":"info","message":"Request processed - VERY FAST: 5.51ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"5.51ms","service":"default-service-name","statusCode":500,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:31:11","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:33:38"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:33:39"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:33:39"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:33:39"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:33:39"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:33:48"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:33:49"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:33:49"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:33:49"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:33:49"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:34:05"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:34:06"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:34:06"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:34:06"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:34:06"}
+{"level":"info","message":"Request processed - VERY FAST: 9.09ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"9.09ms","service":"default-service-name","statusCode":400,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:35:04","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"Request processed - VERY FAST: 2.34ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"2.34ms","service":"default-service-name","statusCode":400,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:35:18","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"Request processed - CRITICAL: 5167.06ms - POST /api/v1/auth/forgot-password","method":"POST","responseTime":"5167.06ms","service":"default-service-name","statusCode":200,"timeCategory":"CRITICAL","timestamp":"2026-04-02 15:37:59","url":"/api/v1/auth/forgot-password"}
+{"level":"info","message":"Request processed - NORMAL: 424.54ms - POST /api/v1/auth/verify-forgot-password-otp","method":"POST","responseTime":"424.54ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 15:38:14","url":"/api/v1/auth/verify-forgot-password-otp"}
+{"level":"info","message":"Request processed - VERY FAST: 2.45ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"2.45ms","service":"default-service-name","statusCode":400,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:38:27","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:39:47"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:39:48"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:39:49"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:39:49"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:39:50"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:39:50"}
+{"level":"info","message":"Request processed - VERY FAST: 10.82ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"10.82ms","service":"default-service-name","statusCode":400,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:40:15","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"Request processed - VERY FAST: 2.28ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"2.28ms","service":"default-service-name","statusCode":400,"timeCategory":"VERY FAST","timestamp":"2026-04-02 15:40:54","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"Request processed - SLOW: 911.79ms - POST /api/v1/auth/reset-password","method":"POST","responseTime":"911.79ms","service":"default-service-name","statusCode":200,"timeCategory":"SLOW","timestamp":"2026-04-02 15:47:27","url":"/api/v1/auth/reset-password"}
+{"level":"info","message":"Request processed - FAST: 140.82ms - POST /api/v1/auth/login","method":"POST","responseTime":"140.82ms","service":"default-service-name","statusCode":403,"timeCategory":"FAST","timestamp":"2026-04-02 15:47:45","url":"/api/v1/auth/login"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:49:04"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:49:05"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:49:05"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:49:05"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:49:05"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 15:49:54"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 15:49:55"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:49:55"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 15:49:55"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 15:49:55"}
+{"level":"info","message":"Request processed - SLOW: 512.70ms - POST /api/v1/auth/login","method":"POST","responseTime":"512.70ms","service":"default-service-name","statusCode":200,"timeCategory":"SLOW","timestamp":"2026-04-02 15:50:05","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - SLOW: 520.57ms - POST /api/v1/auth/login","method":"POST","responseTime":"520.57ms","service":"default-service-name","statusCode":200,"timeCategory":"SLOW","timestamp":"2026-04-02 16:03:09","url":"/api/v1/auth/login"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:30:29"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:30:30"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:30"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:30"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:30:30"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:30:35"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:30:36"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:36"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:36"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:30:36"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:30:40"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:30:41"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:41"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:30:41"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:30:41"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:31:01"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:31:02"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:31:02"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:31:02"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:31:02"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:31:12"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:31:12"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:31:13"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:31:13"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:31:13"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:32:03"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:32:04"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:32:04"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:32:04"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:32:04"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:32:52"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:32:53"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:32:53"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:32:53"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:53:35"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:53:36"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:53:36"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:53:36"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:53:36"}
+{"level":"info","message":"Request processed - NORMAL: 400.06ms - POST /api/v1/auth/login","method":"POST","responseTime":"400.06ms","service":"default-service-name","statusCode":200,"timeCategory":"NORMAL","timestamp":"2026-04-02 16:53:40","url":"/api/v1/auth/login"}
+{"level":"info","message":"Request processed - FAST: 172.10ms - GET /api/v1/auth","method":"GET","responseTime":"172.10ms","service":"default-service-name","statusCode":200,"timeCategory":"FAST","timestamp":"2026-04-02 16:53:44","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 169.34ms - GET /api/v1/auth","method":"GET","responseTime":"169.34ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:53:45","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 168.72ms - GET /api/v1/auth","method":"GET","responseTime":"168.72ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:53:52","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 167.72ms - GET /api/v1/auth","method":"GET","responseTime":"167.72ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:53:52","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 167.96ms - GET /api/v1/auth","method":"GET","responseTime":"167.96ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:12","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 167.89ms - GET /api/v1/auth","method":"GET","responseTime":"167.89ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:12","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 180.10ms - GET /api/v1/auth","method":"GET","responseTime":"180.10ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:43","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 168.26ms - GET /api/v1/auth","method":"GET","responseTime":"168.26ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:43","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 169.34ms - GET /api/v1/auth","method":"GET","responseTime":"169.34ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:50","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 167.22ms - GET /api/v1/auth","method":"GET","responseTime":"167.22ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:54:50","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 174.36ms - GET /api/v1/auth","method":"GET","responseTime":"174.36ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 16:55:05","url":"/api/v1/auth"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:58:10"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:58:10"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:10"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:58:11"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:58:12"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:12"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:12"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:58:12"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:58:52"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:58:53"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:53"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:53"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:58:53"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:58:56"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:58:57"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:57"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:58:57"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:58:57"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:59:02"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:59:02"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:59:02"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:59:03"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:59:03"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 16:59:04"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 16:59:05"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:59:05"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 16:59:05"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 16:59:05"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:00:51"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:00:52"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:00:52"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:00:52"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:00:52"}
+{"level":"info","message":"Request processed - FAST: 161.73ms - GET /api/v1/auth","method":"GET","responseTime":"161.73ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 17:01:37","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 158.45ms - GET /api/v1/auth","method":"GET","responseTime":"158.45ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 17:01:38","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 158.65ms - GET /api/v1/auth","method":"GET","responseTime":"158.65ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 17:03:13","url":"/api/v1/auth"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:03:51"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:03:52"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:03:52"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:03:52"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:03:52"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:04:08"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:04:08"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:08"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:08"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:04:08"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:04:18"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:04:18"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:19"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:19"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:04:19"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:04:21"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:04:22"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:22"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:22"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:04:22"}
+{"level":"info","message":"Request processed - FAST: 176.10ms - GET /api/v1/auth","method":"GET","responseTime":"176.10ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 17:04:29","url":"/api/v1/auth"}
+{"level":"info","message":"Request processed - FAST: 165.93ms - GET /api/v1/auth","method":"GET","responseTime":"165.93ms","service":"default-service-name","statusCode":304,"timeCategory":"FAST","timestamp":"2026-04-02 17:04:30","url":"/api/v1/auth"}
+{"level":"info","message":"🛢️  Database connected successfully","service":"default-service-name","timestamp":"2026-04-02 17:04:41"}
+{"level":"info","message":"⏱️  TTL Indexes ensured","service":"default-service-name","timestamp":"2026-04-02 17:04:42"}
+{"level":"info","message":"✅ Demo user initialized: demo@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:42"}
+{"level":"info","message":"✅ Demo admin initialized: demo.admin@inventory.com","service":"default-service-name","timestamp":"2026-04-02 17:04:42"}
+{"level":"info","message":"🚀 Server is running on port 8000","service":"default-service-name","timestamp":"2026-04-02 17:04:42"}

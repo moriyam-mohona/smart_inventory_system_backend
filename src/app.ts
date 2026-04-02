@@ -1,4 +1,4 @@
-import cors from "cors";
+import cors, { CorsOptions } from "cors";
 import express, { Application, NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import responseTime from "response-time";
@@ -11,9 +11,32 @@ import logger from "./utils/logger/logger.js";
 // Initialize app
 const app: Application = express();
 
-// Cors Options
-const corsOptions = {
-  origin: config.env === "production" ? process.env.CORS_ORIGIN : "*",
+const envAllowedOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const defaultDevOrigins = ["http://localhost:3000", "http://127.0.0.1:3000"];
+
+const allowedOrigins =
+  config.env === "production"
+    ? envAllowedOrigins
+    : [...defaultDevOrigins, ...envAllowedOrigins];
+
+// CORS options
+const corsOptions: CorsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser clients (Postman, server-to-server) that do not send Origin.
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   // Express typings expect allowedHeaders, not ALLOWED_HEADERS. Passing custom props usually requires casting or matching the type.
   allowedHeaders: [
@@ -69,9 +92,11 @@ app.use(
 
     // Skip logging for streaming requests to reduce noise
     if (!req.path.includes("/stream/")) {
-      console.log(`[${timeCategory}] ${req.method} ${req.originalUrl} - ${timeInMs}ms`);
+      console.log(
+        `[${timeCategory}] ${req.method} ${req.originalUrl} - ${timeInMs}ms`,
+      );
 
-       logger.info({
+      logger.info({
         message: `Request processed - ${timeCategory}: ${timeInMs}ms - ${req.method} ${req.originalUrl}`,
         method: req.method,
         url: req.originalUrl,
@@ -85,9 +110,11 @@ app.use(
 
     // Alert for performance issues
     if (time > 1000) {
-      console.warn(`[SLOW_RESPONSE] ${req.method} ${req.originalUrl} took ${timeInMs}ms`);
+      console.warn(
+        `[SLOW_RESPONSE] ${req.method} ${req.originalUrl} took ${timeInMs}ms`,
+      );
     }
-  })
+  }),
 );
 
 // Routes

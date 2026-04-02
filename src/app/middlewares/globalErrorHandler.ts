@@ -1,5 +1,9 @@
 import { NextFunction, Request, Response } from "express";
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
+import { ZodError } from "zod";
 import config from "../../config/index.js";
+import handleClientError from "../../errors/handleClientError.js";
+import handleZodError from "../../errors/handleZodError.js";
 
 const GlobalErrorHandler = (
   err: any,
@@ -10,10 +14,26 @@ const GlobalErrorHandler = (
   console.error(err);
 
   const isProd = config.env === "production";
+  let statusCode = err?.statusCode || 500;
+  let message = err?.message || "Something went wrong!";
+  let errorMessages: Array<{ path: string | number; message: string }> = [];
 
-  res.status(err.statusCode || 500).json({
+  if (err instanceof ZodError) {
+    const simplifiedError = handleZodError(err);
+    statusCode = simplifiedError.statusCode;
+    message = simplifiedError.message;
+    errorMessages = simplifiedError.errorMessages;
+  } else if (err instanceof PrismaClientKnownRequestError) {
+    const simplifiedError = handleClientError(err);
+    statusCode = simplifiedError.statusCode;
+    message = simplifiedError.message;
+    errorMessages = simplifiedError.errorMessages;
+  }
+
+  res.status(statusCode).json({
     success: false,
-    message: err.message || "Something went wrong!",
+    message,
+    errorMessages,
     error: isProd
       ? undefined
       : {
