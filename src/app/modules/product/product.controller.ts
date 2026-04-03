@@ -21,6 +21,20 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getProductById = catchAsync(async (req: Request, res: Response) => {
+  const params = ProductValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+  const result = await ProductService.getProductById(params.params.id);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Product details retrieved successfully",
+    data: result,
+  });
+});
+
 const getProducts = catchAsync(async (req: Request, res: Response) => {
   const parsed = ProductValidation.productQuerySchema.parse({
     query: req.query,
@@ -80,9 +94,29 @@ const restockProduct = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const deactivateProduct = catchAsync(async (req: Request, res: Response) => {
+  const params = ProductValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+  
+  const result = await ProductService.deactivateProduct(
+    params.params.id,
+    String(req.user.userId),
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Product deactivated successfully",
+    data: result,
+  });
+});
+
 export const ProductController = {
   createProduct,
+  getProductById,
   getProducts,
   updateProduct,
   restockProduct,
+  deactivateProduct,
 };

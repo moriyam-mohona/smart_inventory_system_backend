@@ -10,6 +10,29 @@ import {
   IUpdateProductPayload,
 } from "./product.interface.js";
 
+const getProductById = async (id: string) => {
+  const product = await prisma.product.findUnique({
+    where: { id },
+    include: {
+      category: true,
+      createdBy: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+        },
+      },
+    },
+  });
+
+  if (!product) {
+    throw new ApiError(404, "Product not found");
+  }
+
+  return product;
+};
+
 const createProduct = async (
   payload: ICreateProductPayload,
   userId: string,
@@ -245,9 +268,38 @@ const restockProduct = async (
   return updated;
 };
 
+const deactivateProduct = async (id: string, userId: string) => {
+  const existing = await prisma.product.findUnique({
+    where: { id },
+  });
+
+  if (!existing) {
+    throw new ApiError(404, "Product not found");
+  }
+
+  const updated = await prisma.product.update({
+    where: { id },
+    data: {
+      isActive: false,
+    },
+  });
+
+  await createActivityLog({
+    action: "PRODUCT_DEACTIVATED",
+    message: `Product \"${updated.name}\" was deactivated`,
+    entityType: "Product",
+    entityId: updated.id,
+    userId,
+  });
+
+  return updated;
+};
+
 export const ProductService = {
+  getProductById,
   createProduct,
   getProducts,
   updateProduct,
   restockProduct,
+  deactivateProduct,
 };
