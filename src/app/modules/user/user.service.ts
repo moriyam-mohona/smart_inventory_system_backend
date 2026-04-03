@@ -25,9 +25,6 @@ import {
 
 const getAllUsers = async () => {
   return await prisma.user.findMany({
-    where: {
-      isDeleted: false,
-    },
     select: {
       id: true,
       name: true,

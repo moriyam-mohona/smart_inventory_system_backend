@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "D:\\Personal\\Inventory Management\\smart_inventory_system_backend\\logs\\.3a2c476734ddacb9128b1558bd34d9b144e39cac-audit.json",
+    "files": [
+        {
+            "date": 1775183751061,
+            "name": "D:\\Personal\\Inventory Management\\smart_inventory_system_backend\\logs\\info-2026-04-03.log",
+            "hash": "2efad9e4ead23da23cab5328d1e182ba9932ac8b9795c78ebdfe7078f9fbdabe"
+        }
+    ],
+    "hashType": "sha256"
+}

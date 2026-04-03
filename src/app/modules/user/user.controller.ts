@@ -8,9 +8,6 @@ import ApiError from "../../../errors/apiError.js";
 
 const getAllUsers = catchAsync(async (req: Request, res: Response) => {
   const users = await UserService.getAllUsers();
-
-  console.log(users);
-
   sendResponse(res, {
     statusCode: 200,
     success: true,
