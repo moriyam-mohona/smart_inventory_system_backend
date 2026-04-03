@@ -1,15 +1,20 @@
+import { renderInventoryEmail } from "./emailLayout.js";
+
 export const otpEmail = (randomOtp: string) => {
-  const html = `
-    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-        <h2 style="color: #4CAF50;">Your One-Time Password (OTP)</h2>
-        <p>Dear User,</p>
-        <p>Your one-time password (OTP) is:</p>
-        <h1 style="font-size: 2em; color: #000;">${randomOtp}</h1>
-        <p>Please use this OTP to complete your authentication process. This OTP is valid for the next 10 minutes.</p>
-        <p>If you did not request this OTP, please ignore this email.</p>
-        <br/>
-        <p>Best regards,<br/>The Team</p>
-    </div>
-    `;
-  return html;
+  return renderInventoryEmail({
+    preheader:
+      "Use this code to verify your Smart Inventory System account securely.",
+    title: "Verify Your Inventory Account",
+    eyebrow: "Secure access",
+    accentLabel: "One-time code",
+    accentValue: randomOtp,
+    intro:
+      "Your verification code is ready. Enter it to complete your Smart Inventory System signup or account setup.",
+    content: `
+      <p style="margin:0 0 14px;">Use this code to complete your verification process. It expires in 10 minutes.</p>
+      <p style="margin:0;">If you did not request this code, you can safely ignore this email.</p>
+    `,
+    footerNote:
+      "For your security, never share this code with anyone. Smart Inventory System uses verification to protect account access and inventory operations.",
+  });
 };

@@ -16,11 +16,18 @@ const createProduct = async (
 ) => {
   const category = await prisma.category.findUnique({
     where: { id: payload.categoryId },
-    select: { id: true },
+    select: {
+      id: true,
+      isActive: true,
+    },
   });
 
   if (!category) {
     throw new ApiError(404, "Category not found");
+  }
+
+  if (category.isActive === false) {
+    throw new ApiError(400, "Cannot create product under a banned category");
   }
 
   const stockQuantity = payload.stockQuantity;
@@ -127,11 +134,18 @@ const updateProduct = async (
   if (payload.categoryId) {
     const category = await prisma.category.findUnique({
       where: { id: payload.categoryId },
-      select: { id: true },
+      select: {
+        id: true,
+        isActive: true,
+      },
     });
 
     if (!category) {
       throw new ApiError(404, "Category not found");
+    }
+
+    if (category.isActive === false) {
+      throw new ApiError(400, "Cannot assign product to a banned category");
     }
   }
 

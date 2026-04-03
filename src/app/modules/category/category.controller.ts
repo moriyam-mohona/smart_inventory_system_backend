@@ -36,7 +36,86 @@ const getCategories = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getCategoryDetails = catchAsync(async (req: Request, res: Response) => {
+  const parsedParams = CategoryValidation.categoryDetailsParamSchema.parse({
+    params: req.params,
+  });
+
+  const result = await CategoryService.getCategoryDetails(
+    parsedParams.params.id,
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Category details retrieved successfully",
+    data: result,
+  });
+});
+
+const updateCategory = catchAsync(async (req: Request, res: Response) => {
+  const parsedParams = CategoryValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+  const parsedBody = CategoryValidation.updateCategorySchema.parse({
+    body: req.body,
+  });
+
+  const result = await CategoryService.updateCategory(
+    parsedParams.params.id,
+    parsedBody.body,
+    String(req.user.userId),
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Category updated successfully",
+    data: result,
+  });
+});
+
+const deleteCategory = catchAsync(async (req: Request, res: Response) => {
+  const parsedParams = CategoryValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+
+  const result = await CategoryService.deleteCategory(
+    parsedParams.params.id,
+    String(req.user.userId),
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Category deleted successfully",
+    data: result,
+  });
+});
+
+const banCategoryByAdmin = catchAsync(async (req: Request, res: Response) => {
+  const parsedParams = CategoryValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+
+  const result = await CategoryService.banCategoryByAdmin(
+    parsedParams.params.id,
+    String(req.user.userId),
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Category banned successfully",
+    data: result,
+  });
+});
+
 export const CategoryController = {
   createCategory,
   getCategories,
+  getCategoryDetails,
+  updateCategory,
+  deleteCategory,
+  banCategoryByAdmin,
 };
