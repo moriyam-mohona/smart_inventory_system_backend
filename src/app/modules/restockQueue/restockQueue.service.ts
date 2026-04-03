@@ -2,7 +2,11 @@ import prisma from "../../../lib/prisma.js";
 import { paginationHelpers } from "../../../utils/paginationHelpers.js";
 import ApiError from "../../../errors/apiError.js";
 import { createActivityLog } from "../activityLog/activityLog.utils.js";
-import { IRestockQueueFilters } from "./restockQueue.interface.js";
+import { syncRestockQueue } from "./restockQueue.helper.js";
+import {
+  IRestockFromQueuePayload,
+  IRestockQueueFilters,
+} from "./restockQueue.interface.js";
 
 const listRestockQueue = async (filters: IRestockQueueFilters) => {
   const { page, limit, skip } = paginationHelpers.calculatePagination({
@@ -13,9 +17,7 @@ const listRestockQueue = async (filters: IRestockQueueFilters) => {
   });
 
   const where: Record<string, unknown> = {};
-  if (filters.status) {
-    where.status = filters.status;
-  }
+  where.status = filters.status || "OPEN";
   if (filters.priority) {
     where.priority = filters.priority;
   }
@@ -79,7 +81,72 @@ const resolveRestockQueueItem = async (id: string, userId: string) => {
   return updated;
 };
 
+const restockFromQueueItem = async (
+  id: string,
+  payload: IRestockFromQueuePayload,
+  userId: string,
+) => {
+  const queueItem = await prisma.restockQueue.findUnique({
+    where: { id },
+    include: {
+      product: true,
+    },
+  });
+
+  if (!queueItem) {
+    throw new ApiError(404, "Restock queue item not found");
+  }
+
+  if (queueItem.status === "CLOSED") {
+    throw new ApiError(400, "Restock queue item is already closed");
+  }
+
+  const nextStock = queueItem.product.stockQuantity + payload.restockQuantity;
+
+  const updatedProduct = await prisma.product.update({
+    where: { id: queueItem.productId },
+    data: {
+      stockQuantity: nextStock,
+      status: nextStock <= 0 ? "OUT_OF_STOCK" : "ACTIVE",
+    },
+    include: {
+      category: true,
+    },
+  });
+
+  await syncRestockQueue(
+    updatedProduct.id,
+    updatedProduct.stockQuantity,
+    updatedProduct.minStockThreshold,
+    userId,
+    payload.note,
+  );
+
+  await createActivityLog({
+    action: "STOCK_UPDATED",
+    message: `Stock updated from restock queue for \"${updatedProduct.name}\"`,
+    entityType: "Product",
+    entityId: updatedProduct.id,
+    userId,
+    metadata: {
+      queueItemId: queueItem.id,
+      previousStock: queueItem.product.stockQuantity,
+      restockQuantity: payload.restockQuantity,
+      currentStock: updatedProduct.stockQuantity,
+      minStockThreshold: updatedProduct.minStockThreshold,
+    },
+  });
+
+  return {
+    product: updatedProduct,
+    removedFromQueue:
+      updatedProduct.stockQuantity >= updatedProduct.minStockThreshold,
+    restockQuantity: payload.restockQuantity,
+  };
+};
+
 export const RestockQueueService = {
   listRestockQueue,
   resolveRestockQueueItem,
+  restockFromQueueItem,
 };

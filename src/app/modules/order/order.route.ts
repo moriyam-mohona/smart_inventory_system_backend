@@ -5,6 +5,7 @@ import { OrderController } from "./order.controller.js";
 const router = Router();
 
 router.get("/", auth("ADMIN", "MANAGER"), OrderController.getOrders);
+router.get("/:id", auth("ADMIN", "MANAGER"), OrderController.getOrderDetails);
 router.post("/", auth("ADMIN", "MANAGER"), OrderController.createOrder);
 router.patch(
   "/:id/status",

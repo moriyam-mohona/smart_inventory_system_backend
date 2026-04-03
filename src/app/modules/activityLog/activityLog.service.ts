@@ -1,9 +1,18 @@
 import prisma from "../../../lib/prisma.js";
 
-const getRecentActivities = async (limit = 10) => {
+const getRecentActivities = async (
+  limit = 10,
+  currentUser?: { userId: string; role: string },
+) => {
   const take = Math.min(Math.max(limit, 1), 25);
 
+  const where: Record<string, unknown> = {};
+  if (currentUser?.role === "MANAGER") {
+    where.userId = String(currentUser.userId);
+  }
+
   return prisma.activityLog.findMany({
+    where,
     take,
     orderBy: {
       createdAt: "desc",

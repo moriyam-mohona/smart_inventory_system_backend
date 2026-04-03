@@ -25,6 +25,19 @@ type IStockSnapshot = {
   minStockThreshold: number;
 };
 
+type IOrderTimelineEntry = {
+  action: string;
+  message: string;
+  timestamp: Date;
+  actor: {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+  } | null;
+  source: "ACTIVITY_LOG" | "SYSTEM";
+};
+
 const generateOrderNumber = () => {
   const now = new Date();
   const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
@@ -219,6 +232,170 @@ const getOrders = async (filters: IOrderFilters) => {
   };
 };
 
+const getOrderDetails = async (orderId: string) => {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: {
+      createdBy: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          isActive: true,
+          isDeleted: true,
+          isApproved: true,
+          createdAt: true,
+        },
+      },
+      items: {
+        orderBy: {
+          createdAt: "asc",
+        },
+        include: {
+          product: {
+            include: {
+              category: {
+                select: {
+                  id: true,
+                  name: true,
+                  isActive: true,
+                },
+              },
+              createdBy: {
+                select: {
+                  id: true,
+                  name: true,
+                  email: true,
+                  role: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!order) {
+    throw new ApiError(404, "Order not found");
+  }
+
+  const activityLogs = await prisma.activityLog.findMany({
+    where: {
+      entityType: "Order",
+      entityId: orderId,
+    },
+    orderBy: {
+      createdAt: "asc",
+    },
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+        },
+      },
+    },
+  });
+
+  const timelineFromLogs: IOrderTimelineEntry[] = activityLogs.map(
+    (log: (typeof activityLogs)[number]) => ({
+      action: log.action,
+      message: log.message,
+      timestamp: log.createdAt,
+      actor: log.user
+        ? {
+            id: log.user.id,
+            name: log.user.name,
+            email: log.user.email,
+            role: log.user.role,
+          }
+        : null,
+      source: "ACTIVITY_LOG",
+    }),
+  );
+
+  const timeline: IOrderTimelineEntry[] = [...timelineFromLogs];
+
+  if (!timeline.some((entry) => entry.action === "ORDER_CREATED")) {
+    timeline.push({
+      action: "ORDER_CREATED",
+      message: `Order ${order.orderNumber} created`,
+      timestamp: order.createdAt,
+      actor: order.createdBy
+        ? {
+            id: order.createdBy.id,
+            name: order.createdBy.name,
+            email: order.createdBy.email,
+            role: order.createdBy.role,
+          }
+        : null,
+      source: "SYSTEM",
+    });
+  }
+
+  if (
+    order.cancelledAt &&
+    !timeline.some((entry) => entry.action === "ORDER_CANCELLED")
+  ) {
+    timeline.push({
+      action: "ORDER_CANCELLED",
+      message: `Order ${order.orderNumber} cancelled`,
+      timestamp: order.cancelledAt,
+      actor: null,
+      source: "SYSTEM",
+    });
+  }
+
+  if (
+    order.deliveredAt &&
+    !timeline.some(
+      (entry) =>
+        entry.action === "ORDER_STATUS_UPDATED" &&
+        entry.message.includes("DELIVERED"),
+    )
+  ) {
+    timeline.push({
+      action: "ORDER_STATUS_UPDATED",
+      message: `Order ${order.orderNumber} marked as DELIVERED`,
+      timestamp: order.deliveredAt,
+      actor: null,
+      source: "SYSTEM",
+    });
+  }
+
+  timeline.sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
+
+  return {
+    order: {
+      id: order.id,
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      status: order.status,
+      totalPrice: order.totalPrice,
+      createdAt: order.createdAt,
+      updatedAt: order.updatedAt,
+      cancelledAt: order.cancelledAt,
+      deliveredAt: order.deliveredAt,
+    },
+    manager: order.createdBy,
+    items: order.items,
+    timeHistory: {
+      orderTimestamps: {
+        createdAt: order.createdAt,
+        updatedAt: order.updatedAt,
+        cancelledAt: order.cancelledAt,
+        deliveredAt: order.deliveredAt,
+      },
+      timeline,
+      activityLogs,
+    },
+  };
+};
+
 const updateOrderStatus = async (
   orderId: string,
   payload: IUpdateOrderStatusPayload,
@@ -361,6 +538,7 @@ const cancelOrder = async (orderId: string, userId: string) => {
 export const OrderService = {
   createOrder,
   getOrders,
+  getOrderDetails,
   updateOrderStatus,
   cancelOrder,
 };

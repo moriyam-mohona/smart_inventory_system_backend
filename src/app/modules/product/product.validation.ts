@@ -32,7 +32,7 @@ const updateProductSchema = z.object({
 
 const restockProductSchema = z.object({
   body: z.object({
-    stockQuantity: z.coerce.number().int().min(0),
+    restockQuantity: z.coerce.number().int().min(1),
     note: z.string().trim().max(250).optional(),
   }),
 });

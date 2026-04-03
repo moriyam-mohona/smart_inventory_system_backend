@@ -22,7 +22,7 @@ export type IUpdateProductPayload = {
 };
 
 export type IRestockProductPayload = {
-  stockQuantity: number;
+  restockQuantity: number;
   note?: string;
 };
 

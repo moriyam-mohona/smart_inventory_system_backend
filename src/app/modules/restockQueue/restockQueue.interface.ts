@@ -6,3 +6,8 @@ export type IRestockQueueFilters = {
   page?: number;
   limit?: number;
 };
+
+export type IRestockFromQueuePayload = {
+  restockQuantity: number;
+  note?: string;
+};

@@ -5,7 +5,10 @@ import { ActivityLogService } from "./activityLog.service.js";
 
 const getRecentActivities = catchAsync(async (req: Request, res: Response) => {
   const limit = req.query.limit ? Number(req.query.limit) : 10;
-  const result = await ActivityLogService.getRecentActivities(limit);
+  const result = await ActivityLogService.getRecentActivities(limit, {
+    userId: String(req.user.userId),
+    role: String(req.user.role),
+  });
 
   sendResponse(res, {
     statusCode: 200,

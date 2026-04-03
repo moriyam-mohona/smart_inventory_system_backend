@@ -32,6 +32,21 @@ const getOrders = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getOrderDetails = catchAsync(async (req: Request, res: Response) => {
+  const params = OrderValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+
+  const result = await OrderService.getOrderDetails(params.params.id);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Order details retrieved successfully",
+    data: result,
+  });
+});
+
 const updateOrderStatus = catchAsync(async (req: Request, res: Response) => {
   const params = OrderValidation.objectIdParamSchema.parse({
     params: req.params,
@@ -74,6 +89,7 @@ const cancelOrder = catchAsync(async (req: Request, res: Response) => {
 export const OrderController = {
   createOrder,
   getOrders,
+  getOrderDetails,
   updateOrderStatus,
   cancelOrder,
 };

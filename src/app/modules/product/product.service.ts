@@ -232,12 +232,13 @@ const restockProduct = async (
     throw new ApiError(404, "Product not found");
   }
 
-  const status = payload.stockQuantity <= 0 ? "OUT_OF_STOCK" : "ACTIVE";
+  const nextStock = existing.stockQuantity + payload.restockQuantity;
+  const status = nextStock <= 0 ? "OUT_OF_STOCK" : "ACTIVE";
 
   const updated = await prisma.product.update({
     where: { id },
     data: {
-      stockQuantity: payload.stockQuantity,
+      stockQuantity: nextStock,
       status,
     },
     include: {
@@ -261,6 +262,7 @@ const restockProduct = async (
     userId,
     metadata: {
       previousStock: existing.stockQuantity,
+      restockQuantity: payload.restockQuantity,
       currentStock: updated.stockQuantity,
     },
   });

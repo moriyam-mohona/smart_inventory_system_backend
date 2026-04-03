@@ -14,5 +14,10 @@ router.patch(
   auth("ADMIN", "MANAGER"),
   RestockQueueController.resolveRestockQueueItem,
 );
+router.patch(
+  "/:id/restock",
+  auth("ADMIN", "MANAGER"),
+  RestockQueueController.restockFromQueueItem,
+);
 
 export const RestockQueueRoutes = router;

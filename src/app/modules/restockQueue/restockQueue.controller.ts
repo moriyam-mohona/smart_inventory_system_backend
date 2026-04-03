@@ -39,7 +39,30 @@ const resolveRestockQueueItem = catchAsync(
   },
 );
 
+const restockFromQueueItem = catchAsync(async (req: Request, res: Response) => {
+  const params = RestockQueueValidation.objectIdParamSchema.parse({
+    params: req.params,
+  });
+  const parsed = RestockQueueValidation.restockFromQueueSchema.parse({
+    body: req.body,
+  });
+
+  const result = await RestockQueueService.restockFromQueueItem(
+    params.params.id,
+    parsed.body,
+    String(req.user.userId),
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Product restocked from queue successfully",
+    data: result,
+  });
+});
+
 export const RestockQueueController = {
   listRestockQueue,
   resolveRestockQueueItem,
+  restockFromQueueItem,
 };

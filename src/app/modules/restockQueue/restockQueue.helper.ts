@@ -79,24 +79,18 @@ export const syncRestockQueue = async (
     return null;
   }
 
-  const closed = await prisma.restockQueue.update({
+  await prisma.restockQueue.delete({
     where: { id: openItem.id },
-    data: {
-      status: "CLOSED",
-      resolvedAt: new Date(),
-      currentStock: stockQuantity,
-      note: note || openItem.note,
-    },
   });
 
   await createActivityLog({
     action: "RESTOCK_QUEUE_REMOVED",
     message: "Product removed from restock queue after restock",
     entityType: "RestockQueue",
-    entityId: closed.id,
+    entityId: openItem.id,
     userId,
     metadata: { productId, stockQuantity, minStockThreshold },
   });
 
-  return closed;
+  return null;
 };

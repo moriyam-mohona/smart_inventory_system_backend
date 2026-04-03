@@ -17,7 +17,15 @@ const objectIdParamSchema = z.object({
   }),
 });
 
+const restockFromQueueSchema = z.object({
+  body: z.object({
+    restockQuantity: z.coerce.number().int().min(1),
+    note: z.string().trim().max(250).optional(),
+  }),
+});
+
 export const RestockQueueValidation = {
   listRestockQueueSchema,
   objectIdParamSchema,
+  restockFromQueueSchema,
 };
