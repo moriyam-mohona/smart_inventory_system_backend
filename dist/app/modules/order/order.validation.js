@@ -5,7 +5,6 @@ const createOrderSchema = z.object({
         customerName: z.string().trim().min(2).max(120),
         customerPhone: z.string().trim().min(6).max(30).optional(),
         customerAddress: z.string().trim().min(5).max(255).optional(),
-        customerIdentity: z.string().trim().min(3).max(80).optional(),
         items: z
             .array(z.object({
             productId: z.string().regex(objectIdRegex, "Invalid productId"),

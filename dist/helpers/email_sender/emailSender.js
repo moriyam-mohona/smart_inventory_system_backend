@@ -11,7 +11,7 @@ const emailSender = async (subject, email, html) => {
     });
     const emailTransport = transporter;
     const mailOptions = {
-        from: `"Charity Foundation" <${config.emailSender.email}>`,
+        from: `"Stock Control System" <${config.emailSender.email}>`,
         to: email,
         subject,
         html,
