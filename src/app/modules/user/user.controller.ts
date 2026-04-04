@@ -79,7 +79,10 @@ const restrictUser = catchAsync(async (req: Request, res: Response) => {
     throw new ApiError(400, "userId is required");
   }
 
-  const result = await UserService.restrictUser(userId);
+  const result = await UserService.restrictUser(
+    userId,
+    req.user?.userId ? String(req.user.userId) : undefined,
+  );
 
   sendResponse(res, {
     statusCode: 200,

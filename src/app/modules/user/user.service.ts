@@ -99,7 +99,7 @@ type ManagerProductSnapshot = {
 };
 
 const logUserActivity = async (payload: {
-  action: "USER_CREATED" | "USER_VERIFIED" | "USER_DELETED";
+  action: "USER_CREATED" | "USER_VERIFIED" | "USER_DELETED" | "USER_RESTRICTED" | "USER_UNRESTRICTED";
   message: string;
   entityId: string;
   userId?: string;
@@ -325,7 +325,7 @@ const createManagerByAdmin = async (
   };
 };
 
-const restrictUser = async (userId: string) => {
+const restrictUser = async (userId: string, adminId?: string) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
   });
@@ -344,11 +344,23 @@ const restrictUser = async (userId: string) => {
 
   const nextIsActive = !user.isActive;
   const actionLabel = nextIsActive ? "unrestricted" : "restricted";
+  const logAction = nextIsActive ? "USER_UNRESTRICTED" : "USER_RESTRICTED";
 
   const restrictedUser = await prisma.user.update({
     where: { id: userId },
     data: {
       isActive: nextIsActive,
+    },
+  });
+
+  await logUserActivity({
+    action: logAction,
+    message: `User ${actionLabel}: ${restrictedUser.name} (${restrictedUser.email})`,
+    entityId: restrictedUser.id,
+    userId: adminId,
+    metadata: {
+      performedBy: adminId,
+      userEmail: restrictedUser.email,
     },
   });
 
