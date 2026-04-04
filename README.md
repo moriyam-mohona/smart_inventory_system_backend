@@ -1,257 +1,409 @@
-# Smart Inventory & Order Management System
+# Smart Inventory System Backend
 
-A web application to manage products, stock levels, customer orders, and fulfillment workflows with strong validation and conflict handling.
+Backend API for an inventory, order, and operations workflow platform. The service manages authentication, users, products, categories, orders, stock safety rules, restock queue automation, analytics, and activity tracking.
 
-This repository currently contains the backend service. The README is written as the implementation target for both backend and frontend so development stays aligned with your feature plan.
+This repository contains the backend only. A frontend client (web/mobile) can consume these APIs.
 
-## Project Objective
+## 1. Project Overview
 
-Build a complete system where users can:
+Smart Inventory System is built to help teams control stock, process orders safely, and make operational decisions from real-time data.
 
-- Authenticate and access a dashboard
-- Manage categories and products
-- Create and manage orders
-- Enforce stock safety rules
-- Maintain a restock queue for low inventory
-- Detect and prevent order conflicts
-- Track business metrics and recent activity
+It solves common inventory issues in growing businesses:
 
-## Core Features
+- Manual stock updates causing mismatch and overselling
+- No low-stock warning process
+- Missing traceability of operational actions
+- Weak role control for business-critical operations
+- Limited visibility into daily performance and revenue
 
-### 1) Authentication
+### Brief Description
 
-- User signup and login with Email + Password
-- After successful login, user is redirected to Dashboard (frontend behavior)
-- Demo Login button with pre-filled credentials (frontend behavior)
+The backend exposes role-protected REST APIs that:
 
-Suggested backend capabilities:
+- Authenticate and manage admins/managers
+- Handle product/category lifecycle
+- Create and process orders with stock deduction and recovery rules
+- Auto-manage a prioritized restock queue
+- Generate dashboard and analytics data
+- Record key activities for auditability
 
-- Register endpoint
-- Login endpoint returning access and refresh token
-- Auth middleware for protected routes
+## 2. Problem Statement
 
-### 2) Product & Category Setup
+Operations teams often run inventory and orders in spreadsheets or disconnected tools. This creates delay, human error, and business risk.
 
-#### Categories
+Without automated stock validation and centralized workflow:
 
-Users can create categories, for example:
+- Orders can be created for unavailable items
+- Low-stock products are discovered too late
+- Returned/cancelled orders do not consistently restore stock
+- Team members cannot quickly identify bottlenecks or KPI trends
 
-- Electronics
-- Grocery
-- Clothing
+## 3. Solution Overview
 
-Category fields:
+This backend provides a single source of truth for inventory and fulfillment.
 
-- Name
-- CreatedBy (optional for audit)
-- Timestamps
+Core solution strategies:
 
-#### Products
+- Strong input validation using Zod schemas
+- Role-based route protection with JWT middleware
+- Transaction-based order creation/cancellation stock consistency
+- Automatic restock queue synchronization based on threshold rules
+- Activity logs for transparency and traceability
+- Aggregated analytics for admins and operational snapshots for managers
 
-Users can add products manually with:
+## 4. How the Application Works
 
-- Product Name
-- Category
-- Price
-- Stock Quantity
-- Minimum Stock Threshold
+### High-Level Operational Flow
 
-Product status values:
+1. User creates account (or admin creates manager account)
+2. OTP verification and approval flow is completed
+3. User logs in and receives access/refresh tokens
+4. Authorized user creates categories and products
+5. Order is created with stock validation and deduction
+6. Restock queue updates automatically when stock drops below threshold
+7. Status updates and cancellations maintain stock integrity
+8. Dashboard/analytics endpoints expose business insights
+9. Activity logs track major events across the system
 
-- Active
-- Out of Stock
+### System Flow Diagram
 
-### 3) Order Management
+```mermaid
+flowchart TD
+   A[Client App] --> B[Express API]
+   B --> C[Auth Middleware JWT + Role]
+   C --> D[Module Routes]
+   D --> E[Service Layer]
+   E --> F[Prisma ORM]
+   F --> G[(MongoDB)]
 
-Users can:
+   E --> H[Activity Log]
+   E --> I[Restock Queue Sync]
+   E --> J[Analytics Aggregation]
 
-- Create new orders
-- Update order status
-- Cancel orders
-- View orders by date or status
+   B --> K[Global Error Handler]
+```
 
-Each order includes:
+### Request Lifecycle (Backend)
 
-- Customer Name
-- Multiple product items
-- Quantity per product
-- Auto-calculated total price
+1. Request enters Express with Helmet, CORS, body parsers
+2. Response-time middleware logs performance category
+3. Route-level auth verifies token and role when required
+4. Controller validates payload and delegates to service
+5. Service applies business rules and DB operations (Prisma)
+6. Standard response envelope is returned: success, message, meta, data
+7. Errors are normalized by global error middleware
 
-Order status values:
+## 5. What Problem It Solves for Users
 
-- Pending
-- Confirmed
-- Shipped
-- Delivered
-- Cancelled
+### For Admins
 
-### 4) Stock Handling Rules
+- Control manager accounts and approvals
+- Monitor overall performance and growth indicators
+- Reduce operational risk with centralized governance
 
-When placing an order:
+### For Managers/Operations Teams
 
-- Stock is deducted automatically
-- If requested quantity exceeds available stock, return warning:
-  - Only X items available in stock
-- Prevent order confirmation on insufficient stock
-- If stock becomes 0, product status is updated to Out of Stock
+- Process orders confidently with stock safeguards
+- Get early low-stock alerts and prioritized restock tasks
+- Track actions and order timeline history
+- View daily metrics without manual reporting
 
-### 5) Restock Queue (Low Stock Management)
+### Business Impact
 
-When product stock goes below threshold:
+- Fewer stock-related order failures
+- Faster order processing decisions
+- Improved auditability and accountability
+- Better inventory planning through analytics
 
-- Product is automatically added to Restock Queue
+## 6. Technologies Used
 
-Queue behavior:
+### Core Stack
 
-- Sorted by lowest stock first
-- Priority levels: High, Medium, Low
+- Node.js
+- TypeScript
+- Express 5
+- Prisma ORM
+- MongoDB
 
-Users can:
+### Security and Validation
 
-- Restock item manually by updating stock
-- Remove item from queue after restock
+- JWT (access + refresh + reset token flows)
+- Zod validation
+- Helmet
+- CORS policy management
 
-### 6) Conflict Detection
+### Utilities and Tooling
 
-During order creation or update:
+- bcryptjs for password hashing
+- Nodemailer for OTP and account notification emails
+- Winston + daily rotate file transports for logging
+- TSX for development runtime
 
-- Prevent duplicate product entries in same order
-- Prevent ordering inactive products
+## 7. Feature Coverage (Implemented)
 
-Validation messages should include:
+### Authentication & User Management
 
-- This product is already added to the order.
-- This product is currently unavailable.
+- Signup with OTP email verification
+- Login with access/refresh token issuance
+- Refresh token endpoint
+- Forgot password + OTP + reset token flow
+- Demo login and auto-demo-account bootstrap on server start
+- Admin user approval, restriction toggle, manager creation, soft-delete
+- Profile endpoint for logged-in user
 
-### 7) Dashboard
+### Category Management
 
-Dashboard should display:
+- Create, list (with pagination/search), update, delete
+- Category details with product summary
+- Admin-only category ban workflow
 
-- Total Orders Today
-- Pending vs Completed Orders
-- Low Stock Items Count
-- Revenue Today
+### Product Management
 
-Product summary examples:
+- Create/list/details/update/deactivate
+- Stock restock endpoint
+- Category validity checks (blocked if banned)
+- Automatic product status transitions (ACTIVE/OUT_OF_STOCK)
 
-- iPhone 13 — 3 left (Low Stock)
-- T-Shirt — 20 available (OK)
+### Order Management
 
-### 8) Activity Log
+- Create order with duplicate-item prevention
+- Product availability and stock quantity validation
+- Automatic stock deduction on create
+- Status updates (including delivered timestamp)
+- Cancellation with stock rollback
+- Detailed order timeline (from logs + system reconstruction)
 
-Track latest 5 to 10 actions, for example:
+### Restock Queue
 
-- 10:15 AM — Order #1023 created by user
-- 10:20 AM — Stock updated for iPhone 13
-- 10:30 AM — Product Headphone added to Restock Queue
-- 11:00 AM — Order #1023 marked as Shipped
+- Automatic enqueue/dequeue via stock-threshold logic
+- Dynamic priority assignment: HIGH/MEDIUM/LOW
+- Queue listing with filtering/pagination
+- Manual resolve or direct restock from queue item
 
-## Bonus Features (Optional)
+### Dashboard, Analytics, Activity
 
-- Search and filter for products and orders
-- Pagination for large datasets
-- Simple analytics chart (orders or revenue)
-- Role-based access: Admin and Manager
+- Dashboard summary: orders, revenue, low stock, product snapshot
+- Admin analytics dashboard (summary, revenue, fulfillment, performance)
+- Manager analytics dashboard (today metrics, low stock, activities)
+- Recent activity logs (role-aware visibility)
 
-## Suggested Data Entities
+## 8. API Modules and Base Routes
+
+Base prefix: /api/v1
+
+- /auth
+  - signup, login, refresh-token, OTP flows, user admin actions, profile
+- /categories
+  - category lifecycle and details
+- /products
+  - product lifecycle, restock, deactivation
+- /orders
+  - create/list/details/status update/cancel
+- /restock-queue
+  - queue list, resolve, restock from queue
+- /dashboard
+  - operational summary
+- /analytics
+  - admin and manager analytics dashboards
+- /activity-logs
+  - recent activity feed
+- /health
+  - service health information
+
+## 9. Data Model Overview
+
+Main Prisma models:
 
 - User
 - Category
 - Product
 - Order
 - OrderItem
-- RestockQueueItem
+- RestockQueue
 - ActivityLog
 
-## Suggested API Modules
+Key enums:
 
-- Auth
-- Categories
-- Products
-- Orders
-- Restock Queue
-- Dashboard
-- Activity Logs
+- UserRole: ADMIN, MANAGER
+- ProductStatus: ACTIVE, OUT_OF_STOCK
+- OrderStatus: PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
+- RestockPriority: HIGH, MEDIUM, LOW
+- RestockQueueStatus: OPEN, CLOSED
 
-## Current Backend Stack in This Repository
+## 10. Project Structure
 
-- Node.js
-- TypeScript
-- Express.js
-- Prisma ORM
-- MongoDB (configured in Prisma datasource)
-- Zod (validation)
-- JWT (authentication utility)
+### Backend Structure (This Repository)
 
-## Local Development Setup (Backend)
+```text
+src/
+   app/
+      middlewares/           # auth, global error handling
+      modules/
+         user/                # auth + account lifecycle + role management
+         category/            # category CRUD + details + ban logic
+         product/             # product CRUD + stock operations
+         order/               # order lifecycle + stock transaction rules
+         restockQueue/        # queue operations + restock orchestration
+         dashboard/           # operational dashboard summary
+         analytics/           # admin and manager analytics
+         activityLog/         # activity feed and log utilities
+      routes/                # top-level route registry
+   config/                  # environment config mapping
+   constants/               # reusable constants (e.g., pagination)
+   errors/                  # API error types and Prisma/Zod adapters
+   helpers/
+      email_sender/          # nodemailer setup
+      file_uploader/         # upload/filter helpers (future/optional use)
+   interfaces/              # shared type declarations
+   lib/                     # prisma client singleton and type helpers
+   shared/                  # catchAsync, response formatter, email templates
+   utils/                   # jwt, otp, hashing, pagination, logger, swagger stub
+   app.ts                   # express app setup
+   server.ts                # DB connect, demo bootstrap, server start
+prisma/
+   schema.prisma            # MongoDB schema + enums + indexes
+logs/                      # optional rotated logs (when enabled)
+```
+
+### Code Structure by Responsibility
+
+- Route layer
+  - Defines endpoint paths and role guards
+- Controller layer
+  - Parses/validates requests and shapes API responses
+- Service layer
+  - Contains business rules and database operations
+- Utility/shared layer
+  - Reusable helpers for tokens, hashing, pagination, logging, email
+
+### Frontend Structure (Companion App Guidance)
+
+This repository does not include frontend source code. For full system implementation, a frontend app should consume these APIs.
+
+Recommended frontend structure:
+
+```text
+frontend/
+   src/
+      app/ or pages/         # route views (login, dashboard, inventory, orders)
+      components/            # shared UI components
+      modules/
+         auth/                # login, signup, OTP, refresh handling
+         dashboard/           # KPI cards, charts, summaries
+         products/            # product list/forms/restock actions
+         categories/          # category management pages
+         orders/              # order creation and status workflow
+         restockQueue/        # queue operations and alerts
+         activity/            # recent actions feed
+      services/              # API clients (axios/fetch wrappers)
+      store/                 # state management (if used)
+      utils/                 # tokens, formatters, guards
+```
+
+## 11. Local Development Setup
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- MongoDB connection string
+
+### Installation
 
 1. Install dependencies
 
-   npm install
+```bash
+npm install
+```
 
-2. Configure environment variables in .env
+2. Create .env file and add required variables (see below)
 
 3. Generate Prisma client
 
-   npm run gen
+```bash
+npm run gen
+```
 
-4. Build project
+4. Push Prisma schema to database
 
-   npm run build
+```bash
+npm run push
+```
 
-5. Run in development mode
+5. Start development server
 
-   npm run dev
+```bash
+npm run dev
+```
 
-6. Start compiled server
+6. Build for production
 
-   npm run start
+```bash
+npm run build
+```
 
-## Environment Variables
+7. Run compiled server
 
-Define these in .env:
+```bash
+npm run start
+```
+
+## 12. Environment Variables
+
+Create a .env file with the following values:
 
 - NODE_ENV
 - PORT
 - DATABASE_URL
+- CORS_ORIGIN
+- BACKEND_URL
 - PASSWORD_SALT
+
 - JWT_SECRET
 - EXPIRES_IN
 - REFRESH_TOKEN_SECRET
 - REFRESH_TOKEN_EXPIRES_IN
 - RESET_PASS_TOKEN
 - RESET_PASS_TOKEN_EXPIRES_IN
+
 - EMAIL_SENDER_EMAIL
 - EMAIL_SENDER_APP_PASS
-- BACKEND_URL
-- CORS_ORIGIN
 
-## Delivery Requirements
+- DEMO_USER_EMAIL
+- DEMO_USER_PASSWORD
+- DEMO_ADMIN_EMAIL
+- DEMO_ADMIN_PASSWORD
 
-Deployment must include:
+- ENABLE_FILE_LOGGING (optional)
+- SERVICE_NAME (optional)
 
-- Frontend live URL
-- Backend live URL
-- Public GitHub repository
-- This README with setup and feature documentation
+## 13. NPM Scripts
 
-## Submission Details
+- npm run dev - Start development server with watch mode
+- npm run build - Compile TypeScript into dist
+- npm run start - Start compiled server
+- npm run gen - Generate Prisma client
+- npm run push - Push Prisma schema to database
 
-- Live URL (Frontend): TBD
-- Live URL (Backend): TBD
-- GitHub Repository: TBD
+## 14. Deployment Notes
 
-## Development Checklist
+- Vercel config targets dist/server.js
+- Build step must run before deployment route target is valid
+- In serverless environments, file logging should remain disabled
+- Ensure all auth/email/database env vars are configured in deployment settings
 
-- [ ] Authentication with signup, login, and demo login support
-- [ ] Category CRUD
-- [ ] Product CRUD with stock threshold and status handling
-- [ ] Order creation, status updates, cancellation, and filters
-- [ ] Stock deduction and insufficient stock validation
-- [ ] Restock queue auto-management with priorities
-- [ ] Order conflict detection rules
-- [ ] Dashboard metrics and summary cards
-- [ ] Activity log tracking (latest 5 to 10)
-- [ ] Bonus features (search, pagination, charts, roles)
-- [ ] Frontend deployment
-- [ ] Backend deployment
+## 15. Current Limitations and Next Improvements
+
+- Swagger setup function exists but OpenAPI documentation is not yet implemented
+- Automated tests are not currently configured in package scripts
+- Frontend codebase is external to this repository
+
+Recommended next steps:
+
+- Add OpenAPI/Swagger documentation
+- Add integration and service-level tests
+- Add CI checks for lint, typecheck, and test automation
+
+## 16. License
+
+ISC
