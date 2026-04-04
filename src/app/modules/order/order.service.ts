@@ -106,6 +106,8 @@ const createOrder = async (payload: ICreateOrderPayload, userId: string) => {
       data: {
         orderNumber: generateOrderNumber(),
         customerName: payload.customerName,
+        customerPhone: payload.customerPhone,
+        customerAddress: payload.customerAddress,
         status: "PENDING",
         totalPrice,
         createdById: userId,
@@ -374,6 +376,8 @@ const getOrderDetails = async (orderId: string) => {
       id: order.id,
       orderNumber: order.orderNumber,
       customerName: order.customerName,
+      customerPhone: order.customerPhone,
+      customerAddress: order.customerAddress,
       status: order.status,
       totalPrice: order.totalPrice,
       createdAt: order.createdAt,

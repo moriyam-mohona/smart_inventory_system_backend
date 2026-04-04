@@ -5,6 +5,8 @@ const objectIdRegex = /^[a-f\d]{24}$/i;
 const createOrderSchema = z.object({
   body: z.object({
     customerName: z.string().trim().min(2).max(120),
+    customerPhone: z.string().trim().min(6).max(30).optional(),
+    customerAddress: z.string().trim().min(5).max(255).optional(),
     items: z
       .array(
         z.object({

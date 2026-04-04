@@ -12,6 +12,8 @@ export type IOrderItemPayload = {
 
 export type ICreateOrderPayload = {
   customerName: string;
+  customerPhone?: string;
+  customerAddress?: string;
   items: IOrderItemPayload[];
 };
 

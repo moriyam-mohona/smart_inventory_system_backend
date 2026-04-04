@@ -137,6 +137,8 @@ model Order {
   id           String      @id @default(auto()) @map("_id") @db.ObjectId
   orderNumber  String      @unique
   customerName String
+  customerPhone String?
+  customerAddress String?
   status       OrderStatus @default(PENDING)
   totalPrice   Float       @default(0)
   createdById  String?     @db.ObjectId
