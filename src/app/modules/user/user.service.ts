@@ -342,19 +342,18 @@ const restrictUser = async (userId: string) => {
     throw new ApiError(400, "Deleted user cannot be restricted");
   }
 
-  if (!user.isActive) {
-    throw new ApiError(400, "User is already restricted");
-  }
+  const nextIsActive = !user.isActive;
+  const actionLabel = nextIsActive ? "unrestricted" : "restricted";
 
   const restrictedUser = await prisma.user.update({
     where: { id: userId },
     data: {
-      isActive: false,
+      isActive: nextIsActive,
     },
   });
 
   return {
-    message: "User restricted successfully",
+    message: `User ${actionLabel} successfully`,
     user: formatUserResponse(restrictedUser),
   };
 };
