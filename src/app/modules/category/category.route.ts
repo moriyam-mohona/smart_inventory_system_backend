@@ -17,6 +17,10 @@ router.patch(
   CategoryController.updateCategory,
 );
 router.patch("/:id/ban", auth("ADMIN"), CategoryController.banCategoryByAdmin);
-router.delete("/:id", auth("MANAGER"), CategoryController.deleteCategory);
+router.delete(
+  "/:id",
+  auth("MANAGER", "ADMIN"),
+  CategoryController.deleteCategory,
+);
 
 export const CategoryRoutes = router;

@@ -43,6 +43,9 @@ enum RestockQueueStatus {
 }
 
 enum ActivityAction {
+  USER_CREATED
+  USER_VERIFIED
+  USER_DELETED
   USER_SIGNUP
   USER_LOGIN
   CATEGORY_CREATED

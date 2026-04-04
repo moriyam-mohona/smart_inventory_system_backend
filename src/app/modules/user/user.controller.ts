@@ -59,7 +59,10 @@ const approveUser = catchAsync(async (req: Request, res: Response) => {
 
 const createManagerByAdmin = catchAsync(async (req: Request, res: Response) => {
   const parsed = UserValidation.createAccountSchema.parse({ body: req.body });
-  const result = await UserService.createManagerByAdmin(parsed.body);
+  const result = await UserService.createManagerByAdmin(
+    parsed.body,
+    req.user?.userId ? String(req.user.userId) : undefined,
+  );
 
   sendResponse(res, {
     statusCode: 201,
@@ -93,7 +96,10 @@ const deleteUser = catchAsync(async (req: Request, res: Response) => {
     throw new ApiError(400, "userId is required");
   }
 
-  const result = await UserService.deleteUser(userId);
+  const result = await UserService.deleteUser(
+    userId,
+    req.user?.userId ? String(req.user.userId) : undefined,
+  );
 
   sendResponse(res, {
     statusCode: 200,

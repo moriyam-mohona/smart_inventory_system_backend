@@ -8,6 +8,7 @@ import emailSender from "../../../helpers/email_sender/emailSender.js";
 import { otpEmail } from "../../../shared/emails/otpEmail.js";
 import { accountApprovedEmail } from "../../../shared/emails/accountApprovedEmail.js";
 import { managerAccountCreatedEmail } from "../../../shared/emails/managerAccountCreatedEmail.js";
+import { createActivityLog } from "../activityLog/activityLog.utils.js";
 import {
   ILoginPayload,
   IRefreshTokenPayload,
@@ -97,6 +98,23 @@ type ManagerProductSnapshot = {
   status: string;
 };
 
+const logUserActivity = async (payload: {
+  action: "USER_CREATED" | "USER_VERIFIED" | "USER_DELETED";
+  message: string;
+  entityId: string;
+  userId?: string;
+  metadata?: Record<string, unknown>;
+}) => {
+  await createActivityLog({
+    action: payload.action,
+    message: payload.message,
+    entityType: "User",
+    entityId: payload.entityId,
+    userId: payload.userId,
+    metadata: payload.metadata,
+  });
+};
+
 const signup = async (payload: ISignupPayload) => {
   const normalizedEmail = payload.email.trim().toLowerCase();
 
@@ -123,6 +141,17 @@ const signup = async (payload: ISignupPayload) => {
       otpExpiresAt,
       isOtpVerified: false,
       isApproved: false,
+    },
+  });
+
+  await logUserActivity({
+    action: "USER_CREATED",
+    message: `New user joined: ${user.name} (${user.email})`,
+    entityId: user.id,
+    userId: user.id,
+    metadata: {
+      source: "self-signup",
+      role: user.role,
     },
   });
 
@@ -182,6 +211,16 @@ const verifySignupOtp = async (payload: IVerifyOtpPayload) => {
     },
   });
 
+  await logUserActivity({
+    action: "USER_VERIFIED",
+    message: `User verified email: ${updatedUser.name} (${updatedUser.email})`,
+    entityId: updatedUser.id,
+    userId: updatedUser.id,
+    metadata: {
+      email: updatedUser.email,
+    },
+  });
+
   return {
     message:
       "Email verified successfully. Your account is pending admin approval.",
@@ -230,7 +269,10 @@ const approveUser = async (userId: string) => {
   };
 };
 
-const createManagerByAdmin = async (payload: ICreateAccountPayload) => {
+const createManagerByAdmin = async (
+  payload: ICreateAccountPayload,
+  adminId?: string,
+) => {
   const normalizedEmail = payload.email.trim().toLowerCase();
 
   const existingUser = await prisma.user.findUnique({
@@ -253,6 +295,17 @@ const createManagerByAdmin = async (payload: ICreateAccountPayload) => {
       isDeleted: false,
       isOtpVerified: true,
       isApproved: true,
+    },
+  });
+
+  await logUserActivity({
+    action: "USER_CREATED",
+    message: `New user account created by admin: ${manager.name} (${manager.email})`,
+    entityId: manager.id,
+    userId: adminId,
+    metadata: {
+      source: "admin-created",
+      role: manager.role,
     },
   });
 
@@ -306,7 +359,7 @@ const restrictUser = async (userId: string) => {
   };
 };
 
-const deleteUser = async (userId: string) => {
+const deleteUser = async (userId: string, deletedById?: string) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
   });
@@ -329,6 +382,17 @@ const deleteUser = async (userId: string) => {
       isActive: false,
       isDeleted: true,
       deletedAt: new Date(),
+    },
+  });
+
+  await logUserActivity({
+    action: "USER_DELETED",
+    message: `User deleted: ${deletedUser.name} (${deletedUser.email})`,
+    entityId: deletedUser.id,
+    userId: deletedById,
+    metadata: {
+      deletedById,
+      role: deletedUser.role,
     },
   });
 
@@ -499,6 +563,18 @@ const createAccountByManager = async (
       otpExpiresAt,
       isOtpVerified: false,
       isApproved: false,
+    },
+  });
+
+  await logUserActivity({
+    action: "USER_CREATED",
+    message: `New user account created by manager: ${user.name} (${user.email})`,
+    entityId: user.id,
+    userId: managerId,
+    metadata: {
+      source: "manager-created",
+      role: user.role,
+      createdById: managerId,
     },
   });
 
